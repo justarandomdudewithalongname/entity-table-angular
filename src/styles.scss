@@ -1,0 +1,146 @@
+/* You can add global styles to this file, and also import other style files */
+@use '@angular/material' as mat;  
+
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+
+// DEFAULT DESIGN
+:root {
+  --app-bg: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 40%, #e0e7ff 100%);
+  --header-bg: rgba(255, 255, 255, 0.35);
+  --header-border: rgba(255, 255, 255, 0.5);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --card-glow-shadow: rgba(14, 165, 233, 0.08);
+  --card-inner-panel: linear-gradient(145deg, rgba(255, 255, 255, 0.75), rgba(248, 250, 252, 0.55));
+  --card-inner-border: rgba(255, 255, 255, 0.6);
+  --aurora-gradient: radial-gradient(circle, rgba(56, 189, 248, 0.45) 0%, rgba(168, 85, 247, 0.15) 60%, transparent 100%);
+}
+
+body.dark-theme {
+  --app-bg: linear-gradient(135deg, #0a1128 0%, #101f42 40%, #073b4c 100%);
+  --header-bg: rgba(10, 25, 47, 0.25);
+  --header-border: rgba(255, 255, 255, 0.06);
+  --text-primary: #ffffff;
+  --text-secondary: #a0aec0;
+  --card-glow-shadow: rgba(0, 0, 0, 0.25);
+  --card-inner-panel: linear-gradient(145deg, rgba(15, 23, 42, 0.85), rgba(30, 41, 59, 0.75));
+  --card-inner-border: rgba(255, 255, 255, 0.08);
+  --aurora-gradient: radial-gradient(circle, rgba(0, 180, 216, 0.5) 0%, rgba(124, 58, 237, 0.2) 60%, transparent 100%);
+}
+
+// GLOBAL STRUCTURES
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  background: var(--app-bg);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+// DATA TABLE OVERHAUL
+.mat-elevation-z8 {
+  position: relative;
+  border-radius: 20px !important;
+  overflow: hidden;
+  background: var(--header-bg) !important;
+  backdrop-filter: blur(25px);
+  border: 1px solid var(--header-border);
+  box-shadow: 0 20px 50px var(--card-glow-shadow) !important;
+  padding: 12px;
+  
+  table {
+    background: transparent !important;
+    position: relative;
+    z-index: 3;
+    
+    th { 
+      color: #0284c7 !important; 
+      font-weight: 600; 
+      font-size: 14px;
+      border-bottom: 1px solid var(--card-inner-border) !important;
+    }
+    td { 
+      color: var(--text-primary) !important; 
+      border-bottom: 1px solid var(--header-border) !important; 
+    }
+    tr:hover { 
+      background-color: rgba(255, 255, 255, 0.25) !important; 
+    }
+  }
+}
+body.dark-theme .mat-elevation-z8 table tr:hover { 
+  background-color: rgba(255, 255, 255, 0.02) !important; 
+}
+
+mat-form-field {
+  .mat-mdc-text-field-wrapper { background-color: var(--header-bg) !important; border-radius: 12px; }
+  mat-label, input, mat-icon { color: var(--text-primary) !important; }
+}
+
+// CARD DESIGNS
+.sazzad-card {
+  position: relative;
+  max-width: 550px;
+  width: 100%;
+  min-height: 280px;
+  height: auto;
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  box-sizing: border-box;
+
+  background: var(--header-bg);
+  backdrop-filter: blur(25px);
+  border: 1px solid var(--header-border);
+  box-shadow: 0 20px 50px var(--card-glow-shadow);
+}
+
+.sazzad-bg {
+  position: absolute;
+  inset: 1px;
+  background: var(--card-inner-panel);
+  border-radius: 19px;
+  backdrop-filter: blur(25px);
+  border: 1px solid var(--card-inner-border);
+  z-index: 2;
+  transition: background 0.4s ease, border 0.4s ease;
+}
+
+.sazzad-aurora {
+  position: absolute;
+  top: 15%;
+  left: 25%;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  filter: blur(45px);
+  z-index: 1;
+  background: var(--aurora-gradient);
+  opacity: 0.85;
+}
+
+.sazzad-content {
+  position: relative;
+  z-index: 3;
+  color: var(--text-primary);
+  
+  h2 { color: var(--text-primary); }
+  h3 {
+    margin: 16px 0 4px 0;
+    color: #0284c7;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  p {
+    margin: 0 0 10px 0;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+}

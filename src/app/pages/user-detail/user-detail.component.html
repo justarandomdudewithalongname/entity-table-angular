@@ -1,0 +1,44 @@
+<div style="padding: 24px; max-width: 600px; margin: 0 auto;">
+  
+  <button mat-button (click)="goBack()" style="margin-bottom: 24px; color: var(--text-primary);">
+    <mat-icon>arrow_back</mat-icon> Back to List
+  </button>
+
+  @if (isLoading) {
+    <div style="display: flex; justify-content: center; padding: 48px;">
+      <mat-progress-spinner mode="indeterminate" color="primary"></mat-progress-spinner>
+    </div>
+  } 
+  
+  @else if (user) {
+    <div class="sazzad-card">
+      <div class="sazzad-aurora"></div>
+      <div class="sazzad-bg"></div>
+      
+      <div class="sazzad-content">
+        <h2 style="margin: 0; font-size: 26px; font-weight: 500;">{{ user.name }}</h2>
+        <p style="font-size: 14px; margin-bottom: 16px; font-style: italic;">@{{ user.username }}</p>
+        
+        <p><strong>Email: </strong>{{ user.email }}</p>
+        <p><strong>Phone: </strong>{{ user.phone }}</p>
+        <p><strong>Website: </strong> <a [href]="'http://' + user.website" target="_blank" style="color: #0284c7; text-decoration: none;">{{ user.website }}</a></p>
+        
+        <hr style="border: 0; border-top: 1px solid var(--header-border); margin: 20px 0;" />
+        
+        <h3>Company</h3>
+        <p style="font-weight: 500;">{{ user.company.name }}</p>
+        
+        <h3>Address</h3>
+        <p>
+          {{ user.address.street }}, {{ user.address.suite }}<br>
+          {{ user.address.city }}, {{ user.address.zipcode }}
+        </p>
+      </div>
+    </div>
+  } 
+  
+  @else {
+    <p style="color: #ef4444; text-align: center; padding: 24px;">User profile data record could not be found.</p>
+  }
+
+</div>
